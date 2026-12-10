@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042815-8241-GammaSplitPolynomialGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real $p\\in[0,1]$, does there exist a strictly increasing sequence $(a_n)_{n\\ge 0}$ of positive integers with polynomial growth and limiting proportion $p$ of adjacent pairs of label $0$? More precisely, require both\n$$\n\\lim_{N\\to\\infty}\\frac{\\#\\{1\\le n\\le N:\\Gamma(a_{n-1},a_n)=0\\}}{N}=p\n$$\nand $a_n\\le Cn^k$ for every integer $n\\ge 1$, for some nonnegative integer $k$ and real constant $C$.",
+          "title": "Polynomial growth for prescribed Gamma-label densities",
+          "value": "This asks how slowly a strictly increasing sequence can realize an arbitrary limiting density of the two Diophantine labels. A polynomial bound would also give growth slower than the Fibonacci sequence."
+        },
+        "zh": {
+          "statement": "对每个实数 $p\\in[0,1]$，是否存在严格递增的正整数数列 $(a_n)_{n\\ge 0}$，使其具有多项式增长，且标签为 $0$ 的相邻项对的比例趋于 $p$？具体要求\n$$\n\\lim_{N\\to\\infty}\\frac{\\#\\{1\\le n\\le N:\\Gamma(a_{n-1},a_n)=0\\}}{N}=p,\n$$\n并且存在非负整数 $k$ 和实常数 $C$，使每个整数 $n\\ge 1$ 都满足 $a_n\\le Cn^k$。",
+          "title": "给定 Gamma 标签密度的多项式增长数列",
+          "value": "本题问严格递增的正整数数列能否以较慢的增长速度实现任意指定的丢番图标签极限密度。多项式上界也能保证数列比 Fibonacci 数列增长慢。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hùng Việt Chu",
+          "Steven J. Miller",
+          "Garrett Tresch"
+        ],
+        "locator": "§3.4, p. 11, the growth question beginning “Is there a construction involving a strictly increasing sequence”. Corollary 2.6, p. 5, specifies the split for every p ∈ [0, 1].",
+        "path": "README.md",
+        "prior_credit": "Chu, Miller and Tresch prove that every split can be attained in Corollary 2.6. Remark 2.7 gives exponential growth for their construction. The TrureTuring project's cited theorem proves the polynomial-growth question for every split, using exponent one.",
+        "revision": "49f8998c5f34a86db8ab727b0b497434d7802b09",
+        "sha256": "e25fa90afb025e6653c8656af9a8b262a033e620851e771f06b9c894ac2ce092"
+      },
+      "state": "preparing",
+      "target_digest": "291c404c0716e8737d39e4d06b20f2790a2767e20006465725f234b5b2ec8d2c"
+    }
+  }
 }
