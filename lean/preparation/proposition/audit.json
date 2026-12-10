@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If either reduced coefficient equals one then the numerator is zero, the zero witnesses solve the first equation, and the label is zero as in the source.",
+      "clause": "gamma-label",
+      "conclusion": "The test returns zero precisely when the first equation has a nonnegative integral solution. The exactly-one theorem identifies the complementary branch with the equation shifted by one.",
+      "definitions": "Dividing each positive input by its gcd gives the coprime positive coefficients A and B. At least one is odd, so the numerator is even and natural division by two is exact.",
+      "dependencies": "Mathlib provides natural gcd and arithmetic. The source identifies the complementary branch through Theorem 1.1 for coprime positive coefficients.",
+      "hypotheses": "Every use of Gamma in the target is on sequence entries. The positivity conjunct supplies the positive input hypothesis of the paper definition.",
+      "nonvacuity": "Positive inputs have positive gcd, and the reduced coefficients are at least one. The Lean formula uses ordinary subtraction on these inputs.",
+      "quantifiers": "For each positive pair a and b, existence of a pair x and y of naturals is the test for the zero label.",
+      "scope_and_credit": "The paper credits the Gamma function to reference [1] in section 1.2 and cites Chu [6] for the exactly-one theorem in Theorem 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequalities include both endpoint splits p equal to zero and p equal to one.",
+      "clause": "closed-split-range",
+      "conclusion": "For each admissible p the proposition requires a sequence with the growth bound and a zero-label proportion tending to that very p.",
+      "definitions": "The closed interval from zero to one is expressed by the pair of real inequalities in the antecedents.",
+      "dependencies": "The domain uses Mathlib real numbers and their standard order on the endpoints zero and one.",
+      "hypotheses": "The hypothesis is precisely that p lies in the real closed unit interval, as in Corollary 2.6 and section 3.4.",
+      "nonvacuity": "The prescribed interval contains its two endpoints and every real number between them, so the universal requirement includes both endpoint and interior cases.",
+      "quantifiers": "A universal real p is bound before the existential sequence. Both interval inequalities constrain the same p.",
+      "scope_and_credit": "The closed split range comes from the authors’ Corollary 2.6 and is repeated in their section 3.4 growth question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence contains a positive term a at index zero, which also participates in the first adjacent pair.",
+      "clause": "positive-increasing-sequence",
+      "conclusion": "The same strictly increasing sequence of positive integers is used for the growth bound and the limiting proportion.",
+      "definitions": "The natural-to-natural function gives one entry at each natural index. StrictMono is strict increase in the natural order.",
+      "dependencies": "Mathlib supplies StrictMono and the usual order on naturals. The target imposes positivity directly on all entries.",
+      "hypotheses": "Both strict increase and positivity are obligations on the sequence that witnesses existence.",
+      "nonvacuity": "Strict monotonicity and positivity require actual unbounded positive integer values. A constant sequence fails strict monotonicity.",
+      "quantifiers": "For each admissible p the target quantifies existentially over one full sequence and requires positivity at every natural index.",
+      "scope_and_credit": "Corollary 2.6 indexes the sequence from zero and section 3.4 again explicitly asks for strict increase.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is subject to the bound, which forces C to be positive. Index zero belongs to the sequence and the density calculation.",
+      "clause": "polynomial-growth",
+      "conclusion": "The target asks for polynomial growth via the bound a at n at most C times n to the kth power, in the affirmative direction.",
+      "definitions": "The natural exponent and real multiplier specify a real polynomial upper bound on the natural-valued sequence.",
+      "dependencies": "The bound uses ordinary natural powers of real arguments and the natural-to-real coercions supplied by Mathlib.",
+      "hypotheses": "The bound uses each natural index at least one, with the sequence already required to be positive and strictly increasing.",
+      "nonvacuity": "Positivity at index one forces a positive constant, and strict increase rules out constant growth for all positive indices.",
+      "quantifiers": "The sequence has witnesses k and C that can depend on p and the sequence. One pair of witnesses bounds every positive index.",
+      "scope_and_credit": "Section 3.4 asks for growth like a power of n. The fixed TrureTuring theorem supplies the stronger linear bound with k equal to one and C equal to 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With N equal to one the count uses the pair at indices zero and one. With N equal to zero the interval is empty.",
+      "clause": "adjacent-pair-count",
+      "conclusion": "The numerator counts the pair from index n minus one to index n exactly when its label is zero.",
+      "definitions": "Filtering the closed finite interval by Gamma equal to zero and taking its cardinality gives the number of zero-labelled adjacent pairs.",
+      "dependencies": "Mathlib Finset.Icc and filter implement the inclusive index range and selection by the local Gamma predicate.",
+      "hypotheses": "The same witness sequence supplies both entries in each pair. Positivity guarantees the gcd-reduced label convention applies.",
+      "nonvacuity": "For positive N the interval contains N indices, so the cardinality is the label count among N available pairs.",
+      "quantifiers": "For each prefix length N the count ranges over exactly the natural indices from one to N inclusive.",
+      "scope_and_credit": "This is the prefix count of Corollary 2.6 and section 3.4, with the lower index made explicit from the index-zero origin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient at N equal to zero is immaterial to convergence at infinity, which only depends on the eventual positive tail.",
+      "clause": "real-density-limit",
+      "conclusion": "Tendsto from natural atTop to the real neighborhood filter of p expresses convergence of the zero-label proportion to p.",
+      "definitions": "The numerator is the zero-label count coerced to the reals. The denominator N is coerced to the reals in the same quotient.",
+      "dependencies": "Mathlib supplies real division, the natural atTop filter and real neighborhoods. The numerator uses the local zeroCount definition.",
+      "hypotheses": "The ratio uses the strictly increasing positive sequence that also satisfies the quantified polynomial bound.",
+      "nonvacuity": "Positive prefix lengths give genuine proportions between zero and one. The condition requires convergence to the prescribed p.",
+      "quantifiers": "The limit runs over natural prefix lengths going to infinity and is required for each chosen split and its witness sequence.",
+      "scope_and_credit": "The limiting equality is the one in Corollary 2.6 and section 3.4. The growth requirement is added by the section 3.4 question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8711a8c737c4f552b157b7741690d414e1fdcb562b52fe27e7a9dfca66152fdc",
+  "repository": "lean4human/L4H-20261210-042815-8241-GammaSplitPolynomialGrowth",
+  "reviewer_operation": "site-review-pqLY6-zAPgEa89axfHZTbjxFlhL_AZRFL0KjbYQTU_E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived arXiv v1 paper supports every obligation in the frozen manuscript. The definitions and positivity are anchored in section 1.2 and Theorem 1.1. The prescribed split, prefix count and limit come from Corollary 2.6 and recur in section 3.4. The growth clause formalizes the power-of-index part of that section as an upper bound, and the strictly increasing witness also satisfies the weaker comparison with Fibonacci growth. The final natural-sequences question in section 3.4 is separately located. The authors’ exponential construction and TrureTuring’s affirmative linear-growth result have separate credits.",
+  "source_digest": "e25fa90afb025e6653c8656af9a8b262a033e620851e771f06b9c894ac2ce092",
+  "target_id": "proposition"
+}
