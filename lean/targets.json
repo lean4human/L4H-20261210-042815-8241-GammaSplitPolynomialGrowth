@@ -24,6 +24,30 @@
           "value": "本题问严格递增的正整数数列能否以较慢的增长速度实现任意指定的丢番图标签极限密度。多项式上界也能保证数列比 Fibonacci 数列增长慢。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoints for p are included. The count starts at index one using a at index zero. The real limit depends on the positive tail of prefix lengths, and the growth bound starts at one.",
+        "correspondence": {
+          "conclusion": "One sequence for each split must obey a polynomial bound at every positive index and realize that split as the real limit of zero-label proportions.",
+          "correspondence": "The frozen Lean binders, predicates, bound and limit express the two conditions in the frozen manuscript for the same positive increasing sequence and for each split.",
+          "definitions": "Section 1.2 defines Gamma by the two gcd-reduced equations. On positive inputs the exactly-one theorem identifies label one with failure of the first equation.",
+          "hypotheses": "The split is real and lies in the closed unit interval. Sequence entries are positive integers and the sequence is strictly increasing with indices starting at zero.",
+          "reviewer": "site-review-pqLY6-zAPgEa89axfHZTbjxFlhL_AZRFL0KjbYQTU_E",
+          "scope": "The registered scope is the polynomial-growth part of the growth question. This bound implies slower growth than Fibonacci. The paragraph’s final question about interesting splits that give natural sequences is a distinct problem.",
+          "source_statement": "Section 3.4, page 11, asks for a strictly increasing sequence realizing the split in Corollary 2.6 with growth like a power of its index."
+        },
+        "dependencies": "The target imports Mathlib for arithmetic, finite intervals and limits. The fixed TrureTuring theorem is the source of the later proof citation.",
+        "domains": "The split and ratio are real, the exponent and indices are natural, the sequence values are positive naturals, and the equation witnesses are nonnegative naturals.",
+        "evidence": {
+          "audit_sha256": "5685226af27f85584f03b7cd72d140420b0c2a5c532fa035a8fc83d7c158818a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8711a8c737c4f552b157b7741690d414e1fdcb562b52fe27e7a9dfca66152fdc"
+        },
+        "nonvacuity": "The split interval is nonempty, the sequence must satisfy both conclusions, and positivity at index one implies a positive bound constant.",
+        "preparer": "site-publication-49f8998c5f34a86db8ab727b0b497434d7802b09",
+        "reviewer": "site-review-pqLY6-zAPgEa89axfHZTbjxFlhL_AZRFL0KjbYQTU_E",
+        "source_sha256": "e25fa90afb025e6653c8656af9a8b262a033e620851e771f06b9c894ac2ce092",
+        "target_digest": "291c404c0716e8737d39e4d06b20f2790a2767e20006465725f234b5b2ec8d2c"
+      },
       "source": {
         "authors": [
           "Hùng Việt Chu",
@@ -36,7 +60,7 @@
         "revision": "49f8998c5f34a86db8ab727b0b497434d7802b09",
         "sha256": "e25fa90afb025e6653c8656af9a8b262a033e620851e771f06b9c894ac2ce092"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "291c404c0716e8737d39e4d06b20f2790a2767e20006465725f234b5b2ec8d2c"
     }
   }
